@@ -1,13 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ProgressRing } from "@/components/ui/progress-ring";
-import { 
+import {
   Calendar,
   CheckCircle2,
   Clock,
@@ -21,9 +33,10 @@ import {
   PlayCircle,
   ExternalLink,
   Plus,
-  FileText
+  FileText,
 } from "lucide-react";
 import Link from "next/link";
+import { ModernNavigation } from "@/components/navigation/ModernNavigation";
 
 interface RoadmapItem {
   id: number;
@@ -60,7 +73,8 @@ export default function RoadmapPage() {
     {
       id: 1,
       title: "Programming Fundamentals",
-      description: "Master the basics of programming with JavaScript and understand core computer science concepts.",
+      description:
+        "Master the basics of programming with JavaScript and understand core computer science concepts.",
       type: "course",
       duration: "4 weeks",
       difficulty: "Beginner",
@@ -68,16 +82,32 @@ export default function RoadmapPage() {
       progress: 100,
       skills: ["JavaScript", "Problem Solving", "Algorithms"],
       resources: [
-        { name: "JavaScript Basics", type: "course", url: "#", provider: "FreeCodeCamp" },
-        { name: "CS50 Introduction", type: "course", url: "#", provider: "Harvard" },
-        { name: "Algorithms Practice", type: "practice", url: "#", provider: "LeetCode" }
+        {
+          name: "JavaScript Basics",
+          type: "course",
+          url: "#",
+          provider: "FreeCodeCamp",
+        },
+        {
+          name: "CS50 Introduction",
+          type: "course",
+          url: "#",
+          provider: "Harvard",
+        },
+        {
+          name: "Algorithms Practice",
+          type: "practice",
+          url: "#",
+          provider: "LeetCode",
+        },
       ],
-      phase: 1
+      phase: 1,
     },
     {
       id: 2,
       title: "Web Development Basics",
-      description: "Learn HTML, CSS, and responsive design principles to build your first websites.",
+      description:
+        "Learn HTML, CSS, and responsive design principles to build your first websites.",
       type: "course",
       duration: "3 weeks",
       difficulty: "Beginner",
@@ -85,16 +115,27 @@ export default function RoadmapPage() {
       progress: 100,
       skills: ["HTML", "CSS", "Responsive Design"],
       resources: [
-        { name: "HTML & CSS Course", type: "course", url: "#", provider: "Codecademy" },
-        { name: "Flexbox Guide", type: "article", url: "#", provider: "CSS Tricks" },
-        { name: "Grid Layout", type: "video", url: "#", provider: "YouTube" }
+        {
+          name: "HTML & CSS Course",
+          type: "course",
+          url: "#",
+          provider: "Codecademy",
+        },
+        {
+          name: "Flexbox Guide",
+          type: "article",
+          url: "#",
+          provider: "CSS Tricks",
+        },
+        { name: "Grid Layout", type: "video", url: "#", provider: "YouTube" },
       ],
-      phase: 1
+      phase: 1,
     },
     {
       id: 3,
       title: "React Fundamentals",
-      description: "Build interactive user interfaces with React, including components, hooks, and state management.",
+      description:
+        "Build interactive user interfaces with React, including components, hooks, and state management.",
       type: "course",
       duration: "5 weeks",
       difficulty: "Intermediate",
@@ -102,16 +143,27 @@ export default function RoadmapPage() {
       progress: 65,
       skills: ["React", "JSX", "State Management", "Hooks"],
       resources: [
-        { name: "React Documentation", type: "article", url: "#", provider: "React" },
+        {
+          name: "React Documentation",
+          type: "article",
+          url: "#",
+          provider: "React",
+        },
         { name: "React Course", type: "course", url: "#", provider: "Udemy" },
-        { name: "React Hooks Deep Dive", type: "video", url: "#", provider: "YouTube" }
+        {
+          name: "React Hooks Deep Dive",
+          type: "video",
+          url: "#",
+          provider: "YouTube",
+        },
       ],
-      phase: 2
+      phase: 2,
     },
     {
       id: 4,
       title: "Personal Portfolio Website",
-      description: "Create a professional portfolio website showcasing your projects and skills.",
+      description:
+        "Create a professional portfolio website showcasing your projects and skills.",
       type: "project",
       duration: "2 weeks",
       difficulty: "Intermediate",
@@ -119,16 +171,27 @@ export default function RoadmapPage() {
       progress: 0,
       skills: ["React", "CSS", "Deployment", "Git"],
       resources: [
-        { name: "Portfolio Examples", type: "article", url: "#", provider: "Dev.to" },
-        { name: "Netlify Deployment", type: "course", url: "#", provider: "Netlify" },
-        { name: "Git & GitHub", type: "course", url: "#", provider: "GitHub" }
+        {
+          name: "Portfolio Examples",
+          type: "article",
+          url: "#",
+          provider: "Dev.to",
+        },
+        {
+          name: "Netlify Deployment",
+          type: "course",
+          url: "#",
+          provider: "Netlify",
+        },
+        { name: "Git & GitHub", type: "course", url: "#", provider: "GitHub" },
       ],
-      phase: 2
+      phase: 2,
     },
     {
       id: 5,
       title: "Backend Development with Node.js",
-      description: "Learn server-side development, APIs, and database integration with Node.js and Express.",
+      description:
+        "Learn server-side development, APIs, and database integration with Node.js and Express.",
       type: "course",
       duration: "6 weeks",
       difficulty: "Intermediate",
@@ -136,16 +199,32 @@ export default function RoadmapPage() {
       progress: 0,
       skills: ["Node.js", "Express", "APIs", "MongoDB"],
       resources: [
-        { name: "Node.js Course", type: "course", url: "#", provider: "Node University" },
-        { name: "Express.js Guide", type: "article", url: "#", provider: "MDN" },
-        { name: "MongoDB Tutorial", type: "course", url: "#", provider: "MongoDB" }
+        {
+          name: "Node.js Course",
+          type: "course",
+          url: "#",
+          provider: "Node University",
+        },
+        {
+          name: "Express.js Guide",
+          type: "article",
+          url: "#",
+          provider: "MDN",
+        },
+        {
+          name: "MongoDB Tutorial",
+          type: "course",
+          url: "#",
+          provider: "MongoDB",
+        },
       ],
-      phase: 3
+      phase: 3,
     },
     {
       id: 6,
       title: "Full-Stack E-commerce Project",
-      description: "Build a complete e-commerce application with user authentication, payment processing, and admin dashboard.",
+      description:
+        "Build a complete e-commerce application with user authentication, payment processing, and admin dashboard.",
       type: "project",
       duration: "8 weeks",
       difficulty: "Advanced",
@@ -153,16 +232,32 @@ export default function RoadmapPage() {
       progress: 0,
       skills: ["Full-Stack", "Authentication", "Payment Processing", "Testing"],
       resources: [
-        { name: "E-commerce Tutorial", type: "course", url: "#", provider: "YouTube" },
-        { name: "Stripe Integration", type: "course", url: "#", provider: "Stripe" },
-        { name: "Jest Testing", type: "course", url: "#", provider: "Testing Library" }
+        {
+          name: "E-commerce Tutorial",
+          type: "course",
+          url: "#",
+          provider: "YouTube",
+        },
+        {
+          name: "Stripe Integration",
+          type: "course",
+          url: "#",
+          provider: "Stripe",
+        },
+        {
+          name: "Jest Testing",
+          type: "course",
+          url: "#",
+          provider: "Testing Library",
+        },
       ],
-      phase: 3
+      phase: 3,
     },
     {
       id: 7,
       title: "System Design & Architecture",
-      description: "Understand scalable system design principles and prepare for technical interviews.",
+      description:
+        "Understand scalable system design principles and prepare for technical interviews.",
       type: "course",
       duration: "4 weeks",
       difficulty: "Advanced",
@@ -170,48 +265,110 @@ export default function RoadmapPage() {
       progress: 0,
       skills: ["System Design", "Architecture", "Scalability", "Databases"],
       resources: [
-        { name: "System Design Primer", type: "article", url: "#", provider: "GitHub" },
-        { name: "Designing Data-Intensive Applications", type: "course", url: "#", provider: "O'Reilly" },
-        { name: "System Design Interview", type: "practice", url: "#", provider: "Pramp" }
+        {
+          name: "System Design Primer",
+          type: "article",
+          url: "#",
+          provider: "GitHub",
+        },
+        {
+          name: "Designing Data-Intensive Applications",
+          type: "course",
+          url: "#",
+          provider: "O'Reilly",
+        },
+        {
+          name: "System Design Interview",
+          type: "practice",
+          url: "#",
+          provider: "Pramp",
+        },
       ],
-      phase: 4
+      phase: 4,
     },
     {
       id: 8,
       title: "Job Search & Interview Preparation",
-      description: "Prepare for technical interviews, optimize your resume, and start applying to companies.",
+      description:
+        "Prepare for technical interviews, optimize your resume, and start applying to companies.",
       type: "milestone",
       duration: "4 weeks",
       difficulty: "Intermediate",
       status: "upcoming",
       progress: 0,
-      skills: ["Interview Prep", "Resume Writing", "Networking", "Communication"],
-      resources: [
-        { name: "Cracking the Coding Interview", type: "course", url: "#", provider: "LeetCode" },
-        { name: "Resume Templates", type: "article", url: "#", provider: "DREATE" },
-        { name: "Mock Interviews", type: "practice", url: "#", provider: "Pramp" }
+      skills: [
+        "Interview Prep",
+        "Resume Writing",
+        "Networking",
+        "Communication",
       ],
-      phase: 4
-    }
+      resources: [
+        {
+          name: "Cracking the Coding Interview",
+          type: "course",
+          url: "#",
+          provider: "LeetCode",
+        },
+        {
+          name: "Resume Templates",
+          type: "article",
+          url: "#",
+          provider: "DREATE",
+        },
+        {
+          name: "Mock Interviews",
+          type: "practice",
+          url: "#",
+          provider: "Pramp",
+        },
+      ],
+      phase: 4,
+    },
   ];
 
   const phases = [
-    { id: 1, name: "Foundation", description: "Build fundamental programming skills", color: "gradient-primary" },
-    { id: 2, name: "Frontend Development", description: "Master frontend technologies", color: "gradient-accent" },
-    { id: 3, name: "Full-Stack Development", description: "Learn backend and full-stack development", color: "gradient-secondary" },
-    { id: 4, name: "Career Preparation", description: "Prepare for job applications", color: "gradient-success" },
+    {
+      id: 1,
+      name: "Foundation",
+      description: "Build fundamental programming skills",
+      color: "gradient-primary",
+    },
+    {
+      id: 2,
+      name: "Frontend Development",
+      description: "Master frontend technologies",
+      color: "gradient-accent",
+    },
+    {
+      id: 3,
+      name: "Full-Stack Development",
+      description: "Learn backend and full-stack development",
+      color: "gradient-secondary",
+    },
+    {
+      id: 4,
+      name: "Career Preparation",
+      description: "Prepare for job applications",
+      color: "gradient-success",
+    },
   ];
 
-  const filteredRoadmap = selectedPhase === "all" 
-    ? roadmapData 
-    : roadmapData.filter(item => item.phase === parseInt(selectedPhase));
+  const filteredRoadmap =
+    selectedPhase === "all"
+      ? roadmapData
+      : roadmapData.filter((item) => item.phase === parseInt(selectedPhase));
 
   const overallProgress = Math.round(
-    roadmapData.reduce((acc, item) => acc + item.progress, 0) / roadmapData.length
+    roadmapData.reduce((acc, item) => acc + item.progress, 0) /
+      roadmapData.length
   );
 
-  const completedItems = roadmapData.filter(item => item.status === "completed").length;
-  const inProgressItems = roadmapData.filter(item => item.status === "in-progress").length;
+  const completedItems = roadmapData.filter(
+    (item) => item.status === "completed"
+  ).length;
+  const inProgressItems = roadmapData.filter(
+    (item) => item.status === "in-progress"
+  ).length;
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -255,7 +412,8 @@ export default function RoadmapPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
       {/* Navigation */}
-      <nav className="w-full px-6 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-border sticky top-0 z-50">
+      <ModernNavigation currentPage="roadmap" />
+      {/* <nav className="w-full px-6 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-border sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <Link href="/dashboard" className="inline-flex items-center text-muted-foreground hover:text-foreground">
@@ -272,7 +430,7 @@ export default function RoadmapPage() {
             </div>
           </div>
         </div>
-      </nav>
+      </nav> */}
 
       <div className="max-w-7xl mx-auto p-6">
         {/* Header Section */}
@@ -308,37 +466,53 @@ export default function RoadmapPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <Card className="text-center">
               <CardContent className="pt-6">
-                <ProgressRing percentage={overallProgress} size={80} strokeWidth={6}>
+                <ProgressRing
+                  percentage={overallProgress}
+                  size={80}
+                  strokeWidth={6}
+                >
                   <div className="text-center">
                     <div className="text-2xl font-bold">{overallProgress}%</div>
-                    <div className="text-xs text-muted-foreground">Complete</div>
+                    <div className="text-xs text-muted-foreground">
+                      Complete
+                    </div>
                   </div>
                 </ProgressRing>
                 <h3 className="font-semibold mt-3">Overall Progress</h3>
               </CardContent>
             </Card>
-            
+
             <Card className="text-center">
               <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-green-600 mb-2">{completedItems}</div>
+                <div className="text-3xl font-bold text-green-600 mb-2">
+                  {completedItems}
+                </div>
                 <h3 className="font-semibold text-green-600">Completed</h3>
-                <p className="text-sm text-muted-foreground">Learning modules</p>
+                <p className="text-sm text-muted-foreground">
+                  Learning modules
+                </p>
               </CardContent>
             </Card>
-            
+
             <Card className="text-center">
               <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-blue-600 mb-2">{inProgressItems}</div>
+                <div className="text-3xl font-bold text-blue-600 mb-2">
+                  {inProgressItems}
+                </div>
                 <h3 className="font-semibold text-blue-600">In Progress</h3>
                 <p className="text-sm text-muted-foreground">Active learning</p>
               </CardContent>
             </Card>
-            
+
             <Card className="text-center">
               <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-purple-600 mb-2">24</div>
+                <div className="text-3xl font-bold text-purple-600 mb-2">
+                  24
+                </div>
                 <h3 className="font-semibold text-purple-600">Weeks</h3>
-                <p className="text-sm text-muted-foreground">Estimated completion</p>
+                <p className="text-sm text-muted-foreground">
+                  Estimated completion
+                </p>
               </CardContent>
             </Card>
           </div>
@@ -350,16 +524,26 @@ export default function RoadmapPage() {
             <Button
               variant={selectedPhase === "all" ? "default" : "outline"}
               onClick={() => setSelectedPhase("all")}
-              className={selectedPhase === "all" ? "gradient-primary text-white border-0" : ""}
+              className={
+                selectedPhase === "all"
+                  ? "gradient-primary text-white border-0"
+                  : ""
+              }
             >
               All Phases
             </Button>
             {phases.map((phase) => (
               <Button
                 key={phase.id}
-                variant={selectedPhase === phase.id.toString() ? "default" : "outline"}
+                variant={
+                  selectedPhase === phase.id.toString() ? "default" : "outline"
+                }
                 onClick={() => setSelectedPhase(phase.id.toString())}
-                className={selectedPhase === phase.id.toString() ? "gradient-primary text-white border-0" : ""}
+                className={
+                  selectedPhase === phase.id.toString()
+                    ? "gradient-primary text-white border-0"
+                    : ""
+                }
               >
                 Phase {phase.id}: {phase.name}
               </Button>
@@ -370,13 +554,21 @@ export default function RoadmapPage() {
         {/* Roadmap Timeline */}
         <div className="space-y-8">
           {phases.map((phase) => {
-            const phaseItems = roadmapData.filter(item => item.phase === phase.id);
-            if (selectedPhase !== "all" && selectedPhase !== phase.id.toString()) return null;
+            const phaseItems = roadmapData.filter(
+              (item) => item.phase === phase.id
+            );
+            if (
+              selectedPhase !== "all" &&
+              selectedPhase !== phase.id.toString()
+            )
+              return null;
 
             return (
               <div key={phase.id} className="space-y-6">
                 <div className="flex items-center space-x-4">
-                  <div className={`w-12 h-12 ${phase.color} rounded-full flex items-center justify-center text-white font-bold text-lg`}>
+                  <div
+                    className={`w-12 h-12 ${phase.color} rounded-full flex items-center justify-center text-white font-bold text-lg`}
+                  >
                     {phase.id}
                   </div>
                   <div>
@@ -398,8 +590,14 @@ export default function RoadmapPage() {
                             <div className="flex-1">
                               <div className="flex items-center space-x-2 mb-2">
                                 {getTypeIcon(item.type)}
-                                <CardTitle className="text-xl">{item.title}</CardTitle>
-                                <Badge className={getDifficultyColor(item.difficulty)}>
+                                <CardTitle className="text-xl">
+                                  {item.title}
+                                </CardTitle>
+                                <Badge
+                                  className={getDifficultyColor(
+                                    item.difficulty
+                                  )}
+                                >
                                   {item.difficulty}
                                 </Badge>
                               </div>
@@ -413,8 +611,13 @@ export default function RoadmapPage() {
                               </Badge>
                               {item.status === "in-progress" && (
                                 <div className="mt-2">
-                                  <Progress value={item.progress} className="w-20 h-2" />
-                                  <span className="text-xs text-muted-foreground">{item.progress}%</span>
+                                  <Progress
+                                    value={item.progress}
+                                    className="w-20 h-2"
+                                  />
+                                  <span className="text-xs text-muted-foreground">
+                                    {item.progress}%
+                                  </span>
                                 </div>
                               )}
                             </div>
@@ -424,10 +627,15 @@ export default function RoadmapPage() {
                         <CardContent className="space-y-4">
                           {/* Skills */}
                           <div className="space-y-2">
-                            <h4 className="text-sm font-medium">Skills You'll Learn</h4>
+                            <h4 className="text-sm font-medium">
+                              Skills You'll Learn
+                            </h4>
                             <div className="flex flex-wrap gap-2">
                               {item.skills.map((skill, skillIndex) => (
-                                <Badge key={skillIndex} className="skill-tag-blue text-xs">
+                                <Badge
+                                  key={skillIndex}
+                                  className="skill-tag-blue text-xs"
+                                >
                                   {skill}
                                 </Badge>
                               ))}
@@ -436,7 +644,9 @@ export default function RoadmapPage() {
 
                           {/* Resources */}
                           <div className="space-y-2">
-                            <h4 className="text-sm font-medium">Learning Resources</h4>
+                            <h4 className="text-sm font-medium">
+                              Learning Resources
+                            </h4>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                               {item.resources.map((resource, resourceIndex) => (
                                 <div
@@ -444,13 +654,25 @@ export default function RoadmapPage() {
                                   className="flex items-center justify-between p-3 bg-muted/50 rounded-lg hover:bg-muted transition-colors"
                                 >
                                   <div className="flex items-center space-x-2">
-                                    {resource.type === "course" && <BookOpen className="w-4 h-4 text-blue-500" />}
-                                    {resource.type === "video" && <PlayCircle className="w-4 h-4 text-red-500" />}
-                                    {resource.type === "article" && <FileText className="w-4 h-4 text-green-500" />}
-                                    {resource.type === "practice" && <Code className="w-4 h-4 text-purple-500" />}
+                                    {resource.type === "course" && (
+                                      <BookOpen className="w-4 h-4 text-blue-500" />
+                                    )}
+                                    {resource.type === "video" && (
+                                      <PlayCircle className="w-4 h-4 text-red-500" />
+                                    )}
+                                    {resource.type === "article" && (
+                                      <FileText className="w-4 h-4 text-green-500" />
+                                    )}
+                                    {resource.type === "practice" && (
+                                      <Code className="w-4 h-4 text-purple-500" />
+                                    )}
                                     <div>
-                                      <p className="text-sm font-medium">{resource.name}</p>
-                                      <p className="text-xs text-muted-foreground">{resource.provider}</p>
+                                      <p className="text-sm font-medium">
+                                        {resource.name}
+                                      </p>
+                                      <p className="text-xs text-muted-foreground">
+                                        {resource.provider}
+                                      </p>
                                     </div>
                                   </div>
                                   <Button variant="ghost" size="sm">

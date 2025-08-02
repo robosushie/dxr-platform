@@ -207,17 +207,23 @@ export default function DashboardPage() {
               <CardDescription>Jump into your favorite tools</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
                 <Link href="/feed">
                   <Button variant="outline" className="w-full h-16 flex flex-col">
                     <Users className="w-5 h-5 mb-1" />
                     <span className="text-xs">Feed</span>
                   </Button>
                 </Link>
-                <Link href="/career-visualizer">
+                <Link href="/career-listing">
                   <Button variant="outline" className="w-full h-16 flex flex-col">
                     <Target className="w-5 h-5 mb-1" />
                     <span className="text-xs">Careers</span>
+                  </Button>
+                </Link>
+                <Link href="/career-visualizer">
+                  <Button variant="outline" className="w-full h-16 flex flex-col">
+                    <Target className="w-5 h-5 mb-1" />
+                    <span className="text-xs">Graph</span>
                   </Button>
                 </Link>
                 <Link href="/ask-ai">

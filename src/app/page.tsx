@@ -1,7 +1,21 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Target, TrendingUp, Users, Zap, Brain, Rocket } from "lucide-react";
+import {
+  ArrowRight,
+  Target,
+  TrendingUp,
+  Users,
+  Zap,
+  Brain,
+  Rocket,
+} from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
@@ -9,43 +23,48 @@ export default function Home() {
     {
       icon: <Target className="w-8 h-8" />,
       title: "Career Visualizer",
-      description: "Explore career paths with AI-powered recommendations and skill matching",
-      gradient: "gradient-primary"
+      description:
+        "Explore career paths with AI-powered recommendations and skill matching",
+      gradient: "gradient-primary",
     },
     {
       icon: <Brain className="w-8 h-8" />,
       title: "AI-Powered Learning",
-      description: "Get personalized roadmaps and intelligent course recommendations",
-      gradient: "gradient-accent"
+      description:
+        "Get personalized roadmaps and intelligent course recommendations",
+      gradient: "gradient-accent",
     },
     {
       icon: <TrendingUp className="w-8 h-8" />,
       title: "Progress Tracking",
-      description: "Monitor your growth with detailed analytics and achievement badges",
-      gradient: "gradient-secondary"
+      description:
+        "Monitor your growth with detailed analytics and achievement badges",
+      gradient: "gradient-secondary",
     },
     {
       icon: <Users className="w-8 h-8" />,
       title: "Professional Network",
       description: "Connect with peers, mentors, and industry professionals",
-      gradient: "gradient-success"
+      gradient: "gradient-success",
     },
     {
       icon: <Zap className="w-8 h-8" />,
       title: "Real-time Updates",
-      description: "Stay updated with industry trends, hackathons, and opportunities",
-      gradient: "gradient-primary"
+      description:
+        "Stay updated with industry trends, hackathons, and opportunities",
+      gradient: "gradient-primary",
     },
     {
       icon: <Rocket className="w-8 h-8" />,
       title: "Project Portfolio",
-      description: "Showcase your work and build an impressive professional profile",
-      gradient: "gradient-accent"
-    }
+      description:
+        "Showcase your work and build an impressive professional profile",
+      gradient: "gradient-accent",
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-neutral-900 dark:to-neutral-800">
       {/* Navigation */}
       <nav className="w-full px-6 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-border sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -83,11 +102,15 @@ export default function Home() {
             </span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-            Discover career paths, build skills, and connect with opportunities through our AI-powered platform designed for ambitious students.
+            Discover career paths, build skills, and connect with opportunities
+            through our AI-powered platform designed for ambitious students.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Link href="/signup">
-              <Button size="lg" className="gradient-primary text-white border-0 hover:opacity-90 text-lg px-8 py-6">
+              <Button
+                size="lg"
+                className="gradient-primary text-white border-0 hover:opacity-90 text-lg px-8 py-6"
+              >
                 Start Your Journey
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
@@ -98,11 +121,13 @@ export default function Home() {
               </Button>
             </Link>
           </div>
-          
+
           {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-2xl mx-auto">
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600 mb-2">10K+</div>
+              <div className="text-3xl font-bold text-purple-600 mb-2">
+                10K+
+              </div>
               <div className="text-muted-foreground">Active Students</div>
             </div>
             <div className="text-center">
@@ -128,18 +153,26 @@ export default function Home() {
               </span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Our comprehensive platform provides all the tools and resources you need to build a successful career.
+              Our comprehensive platform provides all the tools and resources
+              you need to build a successful career.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="hover-lift border-0 shadow-lg bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900">
+              <Card
+                key={index}
+                className="hover-lift border-0 shadow-lg bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900"
+              >
                 <CardHeader className="pb-4">
-                  <div className={`w-12 h-12 ${feature.gradient} rounded-xl flex items-center justify-center text-white mb-4`}>
+                  <div
+                    className={`w-12 h-12 ${feature.gradient} rounded-xl flex items-center justify-center text-white mb-4`}
+                  >
                     {feature.icon}
                   </div>
-                  <CardTitle className="text-xl mb-2">{feature.title}</CardTitle>
+                  <CardTitle className="text-xl mb-2">
+                    {feature.title}
+                  </CardTitle>
                   <CardDescription className="text-muted-foreground">
                     {feature.description}
                   </CardDescription>
@@ -157,17 +190,25 @@ export default function Home() {
             Ready to Transform Your Career?
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Join thousands of students who are already building their future with DREATE.
+            Join thousands of students who are already building their future
+            with DREATE.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/signup">
-              <Button size="lg" className="bg-white text-purple-600 hover:bg-slate-100 text-lg px-8 py-6">
+              <Button
+                size="lg"
+                className="bg-white text-purple-600 hover:bg-slate-100 text-lg px-8 py-6"
+              >
                 Get Started Free
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
             <Link href="/contact">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-6">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white text-white hover:bg-white/10 text-lg px-8 py-6"
+              >
                 Contact Sales
               </Button>
             </Link>
