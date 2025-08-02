@@ -533,9 +533,18 @@ export default function CareerVisualizerPage() {
     if (!searchTerm) return nodes;
     return nodes.filter(
       (node) =>
-        node.data.role?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        node.data.company?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        node.data.skills?.toLowerCase().includes(searchTerm.toLowerCase())
+        node.data.role
+          ?.toString()
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase()) ||
+        node.data.company
+          ?.toString()
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase()) ||
+        node.data.skills
+          ?.toString()
+          .toLowerCase()
+          .includes(searchTerm.toLowerCase())
     );
   }, [nodes, searchTerm]);
 
